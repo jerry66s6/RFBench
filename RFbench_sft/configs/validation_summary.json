@@ -1,0 +1,173 @@
+{
+  "train": {
+    "examples": 225000,
+    "examples_by_task": {
+      "task1": 9000,
+      "t1b": 9000,
+      "task2a": 9000,
+      "task2b": 9000,
+      "task3_1_response_type": 9000,
+      "task3_1_sreal_simg": 72000,
+      "task3_2_response_type": 9000,
+      "task3_2_sreal_simg": 72000,
+      "task6_1": 9000,
+      "task6_2": 9000,
+      "task7": 9000
+    },
+    "examples_by_category": {
+      "edge_connected_random": 45000,
+      "microstrip_primitives": 45000,
+      "rot180": 45000,
+      "symmetric_lr": 45000,
+      "symmetric_tb": 45000
+    },
+    "designs_by_category": {
+      "edge_connected_random": 1800,
+      "microstrip_primitives": 1800,
+      "rot180": 1800,
+      "symmetric_lr": 1800,
+      "symmetric_tb": 1800
+    }
+  },
+  "test": {
+    "examples": 25000,
+    "examples_by_task": {
+      "task1": 1000,
+      "t1b": 1000,
+      "task2a": 1000,
+      "task2b": 1000,
+      "task3_1_response_type": 1000,
+      "task3_1_sreal_simg": 8000,
+      "task3_2_response_type": 1000,
+      "task3_2_sreal_simg": 8000,
+      "task6_1": 1000,
+      "task6_2": 1000,
+      "task7": 1000
+    },
+    "examples_by_category": {
+      "edge_connected_random": 5000,
+      "microstrip_primitives": 5000,
+      "rot180": 5000,
+      "symmetric_lr": 5000,
+      "symmetric_tb": 5000
+    },
+    "designs_by_category": {
+      "edge_connected_random": 200,
+      "microstrip_primitives": 200,
+      "rot180": 200,
+      "symmetric_lr": 200,
+      "symmetric_tb": 200
+    }
+  },
+  "unique_train_designs": 9000,
+  "unique_test_designs": 1000,
+  "eval": {
+    "eval_task1.jsonl": {
+      "examples": 2000,
+      "examples_by_task": {
+        "task1": 1000,
+        "t1b": 1000
+      },
+      "examples_by_category": {
+        "edge_connected_random": 400,
+        "microstrip_primitives": 400,
+        "rot180": 400,
+        "symmetric_lr": 400,
+        "symmetric_tb": 400
+      },
+      "designs_by_category": {
+        "edge_connected_random": 200,
+        "microstrip_primitives": 200,
+        "rot180": 200,
+        "symmetric_lr": 200,
+        "symmetric_tb": 200
+      }
+    },
+    "eval_task2.jsonl": {
+      "examples": 2000,
+      "examples_by_task": {
+        "task2a": 1000,
+        "task2b": 1000
+      },
+      "examples_by_category": {
+        "edge_connected_random": 400,
+        "microstrip_primitives": 400,
+        "rot180": 400,
+        "symmetric_lr": 400,
+        "symmetric_tb": 400
+      },
+      "designs_by_category": {
+        "edge_connected_random": 200,
+        "microstrip_primitives": 200,
+        "rot180": 200,
+        "symmetric_lr": 200,
+        "symmetric_tb": 200
+      }
+    },
+    "eval_task3.jsonl": {
+      "examples": 18000,
+      "examples_by_task": {
+        "task3_1_response_type": 1000,
+        "task3_1_sreal_simg": 8000,
+        "task3_2_response_type": 1000,
+        "task3_2_sreal_simg": 8000
+      },
+      "examples_by_category": {
+        "edge_connected_random": 3600,
+        "microstrip_primitives": 3600,
+        "rot180": 3600,
+        "symmetric_lr": 3600,
+        "symmetric_tb": 3600
+      },
+      "designs_by_category": {
+        "edge_connected_random": 200,
+        "microstrip_primitives": 200,
+        "rot180": 200,
+        "symmetric_lr": 200,
+        "symmetric_tb": 200
+      }
+    },
+    "eval_task6.jsonl": {
+      "examples": 2000,
+      "examples_by_task": {
+        "task6_1": 1000,
+        "task6_2": 1000
+      },
+      "examples_by_category": {
+        "edge_connected_random": 400,
+        "microstrip_primitives": 400,
+        "rot180": 400,
+        "symmetric_lr": 400,
+        "symmetric_tb": 400
+      },
+      "designs_by_category": {
+        "edge_connected_random": 200,
+        "microstrip_primitives": 200,
+        "rot180": 200,
+        "symmetric_lr": 200,
+        "symmetric_tb": 200
+      }
+    },
+    "eval_task7.jsonl": {
+      "examples": 1000,
+      "examples_by_task": {
+        "task7": 1000
+      },
+      "examples_by_category": {
+        "edge_connected_random": 200,
+        "microstrip_primitives": 200,
+        "rot180": 200,
+        "symmetric_lr": 200,
+        "symmetric_tb": 200
+      },
+      "designs_by_category": {
+        "edge_connected_random": 200,
+        "microstrip_primitives": 200,
+        "rot180": 200,
+        "symmetric_lr": 200,
+        "symmetric_tb": 200
+      }
+    }
+  },
+  "errors": 0
+}

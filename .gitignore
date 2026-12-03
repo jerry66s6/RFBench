@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+
+# Fetched by scripts/download_data.py
+evaluation/ground_truth/*.csv
+task*/output/
+data/images/

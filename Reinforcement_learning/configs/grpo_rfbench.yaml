@@ -1,0 +1,84 @@
+# RFbench one-round GRPO configuration notes.
+#
+# This file is intentionally portable.  The scripts read these paths through
+# environment variables so the same folder can be zipped and moved to RunPod.
+
+paths:
+  repo_root: ${RFBENCH_ROOT:-/workspace}
+  # This must be the already-merged SFT model, not final_adapter.
+  merged_sft_model: ${RFBENCH_SFT_MODEL:-/workspace/RFbench_sft/outputs/qwen3vl8b_lora_exp1_eval2k/merged_model}
+  surrogate_checkpoint: ${RFBENCH_SURROGATE_PATH:-/workspace/Reinforcement_learning/outputs/surrogate/best_surrogate_real_imag.pt}
+  train_data: ${RFBENCH_GRPO_TRAIN:-/workspace/Reinforcement_learning/data/parquet/rfbench_grpo_train.parquet}
+  eval_data: ${RFBENCH_GRPO_EVAL:-/workspace/Reinforcement_learning/data/parquet/rfbench_grpo_eval.parquet}
+  output_dir: ${RFBENCH_GRPO_OUT:-/workspace/Reinforcement_learning/outputs/grpo}
+
+verl_install:
+  # Immutable commit for official tag v0.8.0. The install script permits an
+  # intentional override only when VERL_REF and VERL_EXPECTED_COMMIT agree.
+  ref: 7aed6b230776f963fa09509c10d9c3a767d1102c
+  release_tag: v0.8.0
+  source_dir: ${VERL_DIR:-/workspace/third_party/verl}
+  extras: [vllm, geo]
+  version_log: ${RFBENCH_VERL_VERSION_LOG:-/workspace/Reinforcement_learning/logs/verl_version.txt}
+
+# Desired behavior, independent of VERL's version-specific field names.
+# After installation, map these values to the verified API below.
+grpo_lora:
+  enabled: true
+  initialize_new_adapter: true
+  pretrained_adapter_path: null
+  rank: 16
+  alpha: 32
+  # VERL 0.8.0 FSDP LoRA does not expose lora_dropout.
+  dropout: 0.0
+  target_modules: all-linear
+  # Match the official VERL VLM LoRA example: keep the merged/SFT vision
+  # tower frozen and adapt the language-side linear layers.
+  exclude_modules: .*visual.*
+  merge_during_training: false
+  save_adapter_separately: true
+  export_output_dir: ${RFBENCH_GRPO_EXPORT_OUT:-/workspace/Reinforcement_learning/outputs/grpo_export}
+  adapter_output_dir: ${RFBENCH_GRPO_ADAPTER_OUT:-/workspace/Reinforcement_learning/outputs/grpo_export/lora_adapter}
+  overwrite_existing_adapter: false
+
+# Verified against official tag v0.8.0 at the immutable commit below.
+verl_api_mapping:
+  status: verified
+  verified_commit: 7aed6b230776f963fa09509c10d9c3a767d1102c
+  lora_rank_field: actor_rollout_ref.model.lora_rank
+  lora_alpha_field: actor_rollout_ref.model.lora_alpha
+  lora_dropout_field: unsupported_for_fsdp_in_this_commit
+  target_modules_field: actor_rollout_ref.model.target_modules
+  exclude_modules_field: actor_rollout_ref.model.exclude_modules
+  pretrained_adapter_field: actor_rollout_ref.model.lora_adapter_path
+  rollout_load_format_field: actor_rollout_ref.rollout.load_format
+  adapter_export_command: python3 -m verl.model_merger merge --backend fsdp
+  adapter_export_format: peft_safetensors_under_target_dir/lora_adapter
+
+data:
+  # Each normal SFT task label is capped to 1000 train rows.
+  train_cap_per_task: 1000
+  # Task5 has only 400 unique safe train ids, so it is deterministically
+  # oversampled to 1000 effective rows.
+  task5_effective_count: 1000
+  skipped_tasks:
+    - t1b
+    - task4
+
+reward:
+  entrypoint: Reinforcement_learning/src/rewards/reward_router.py:compute_score
+  surrogate_outputs: [s_real, s_imag]
+  task1_uses_surrogate_spec_score: true
+  task5_uses_hidden_target_design: false
+
+grpo:
+  algorithm: grpo
+  n_generations: 4
+  temperature: 1.0
+  top_p: 0.95
+  max_prompt_length: 8192
+  max_response_length: 4096
+  learning_rate: 0.000001
+  train_batch_size: 64
+  mini_batch_size: 16
+  epochs: 1

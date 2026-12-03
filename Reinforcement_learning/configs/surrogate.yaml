@@ -1,0 +1,19 @@
+raw_h5:
+  - raw_data.h5
+  - raw_data_missing_20260616.h5
+
+model:
+  channels: 64
+  hidden: 512
+  dropout: 0.05
+  freq_count: 201
+
+train:
+  epochs: 30
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  huber_beta: 0.05
+  mag_db_loss_weight: 0.1
+  grad_clip: 1.0
+  num_workers: 0

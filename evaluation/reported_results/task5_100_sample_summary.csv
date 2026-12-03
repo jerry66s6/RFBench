@@ -1,0 +1,8 @@
+output_file,output_group,output_files,output_file_count,subset,subset_sample_count,task,total_rows,invalid_prediction_rows,needs_improvement_accuracy,needs_improvement_precision,needs_improvement_recall,needs_improvement_macro_f1,needs_improvement_evaluable_samples,needs_improvement_confusion_matrix_json
+AnalogLLM_T5,AnalogLLM_T5,AnalogLLM_T5,1,task5_100_sample_ids,100,task5_stage_a,100,0,0.85,0.8181818181818182,0.984375,0.8196898665705012,100,"{""no"": {""no"": 22, ""yes"": 14}, ""yes"": {""no"": 1, ""yes"": 63}}"
+Claude_T5,Claude_T5,Claude_T5,1,task5_100_sample_ids,100,task5_stage_a,100,0,0.73,0.7032967032967034,1.0,0.6129032258064516,100,"{""no"": {""no"": 9, ""yes"": 27}, ""yes"": {""no"": 0, ""yes"": 64}}"
+GPT54mini_T5,GPT54mini_T5,GPT54mini_T5,1,task5_100_sample_ids,100,task5_stage_a,100,0,0.89,0.9491525423728814,0.875,0.883855981416957,100,"{""no"": {""no"": 33, ""yes"": 3}, ""yes"": {""no"": 8, ""yes"": 56}}"
+Llama_T5,Llama_T5,Llama_T5,1,task5_100_sample_ids,100,task5_stage_a,100,0,0.64,0.64,1.0,0.3902439024390244,100,"{""no"": {""no"": 0, ""yes"": 36}, ""yes"": {""no"": 0, ""yes"": 64}}"
+Qwen3_GRPO_T5,Qwen3_GRPO_T5,Qwen3_GRPO_T5,1,task5_100_sample_ids,100,task5_stage_a,100,0,0.63,0.6753246753246753,0.8125,0.5552350042072365,100,"{""no"": {""no"": 11, ""yes"": 25}, ""yes"": {""no"": 12, ""yes"": 52}}"
+Qwen3_SFT_T5,Qwen3_SFT_T5,Qwen3_SFT_T5,1,task5_100_sample_ids,100,task5_stage_a,100,0,0.64,0.6944444444444444,0.78125,0.5863970588235294,100,"{""no"": {""no"": 14, ""yes"": 22}, ""yes"": {""no"": 14, ""yes"": 50}}"
+Qwen3_T5,Qwen3_T5,Qwen3_T5,1,task5_100_sample_ids,100,task5_stage_a,100,0,0.56,0.6470588235294118,0.6875,0.5098039215686274,100,"{""no"": {""no"": 12, ""yes"": 24}, ""yes"": {""no"": 20, ""yes"": 44}}"

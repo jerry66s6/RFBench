@@ -1,0 +1,16 @@
+metric_id,task,metric,direction,sample_count,sft_estimate,grpo_estimate,delta_grpo_minus_sft,delta_ci95_low,delta_ci95_high,bootstrap_probability_delta_gt_zero,bootstrap_replicates,bootstrap_seed,uncertainty_scope
+t1_validity,T1,Structural validity,higher,1000,0.827,0.832,0.0050000000000000044,-0.01100000000000001,0.02100000000000002,0.7282,5000,2027,paired evaluation-set design bootstrap
+t1_2_validity,T1.2,Structural validity,higher,1000,0.86,0.864,0.0040000000000000036,-0.015000000000000013,0.02300000000000002,0.6515,5000,2027,paired evaluation-set design bootstrap
+t1_2_rqs_input,T1.2,RQS validity-compliance mapping,higher,1000,0.8584986895738397,0.857979020722535,-0.0005196688513047221,-0.019010690486614724,0.017486306924854728,0.4686,5000,2027,paired evaluation-set design bootstrap
+t2a_foreground_f1,T2a,Foreground F1,higher,1000,0.9999110540099817,0.9999308197855413,1.9765775559621446e-05,0.0,6.016085511950375e-05,0.8152,5000,2027,paired evaluation-set design bootstrap
+t2b_foreground_f1,T2b,Foreground F1,higher,1000,0.9997627942833422,0.9997430322198063,-1.9762063535933017e-05,-6.008904854251373e-05,0.0,0.1834,5000,2027,paired evaluation-set design bootstrap
+t3a_within_2db,T3a,Within-2-dB point rate,higher,1000,0.6256380597014924,0.6280062189054727,0.002368159203980258,-0.0005038557213931899,0.005272512437810876,0.9518,5000,2027,paired evaluation-set design bootstrap
+t3b_within_2db,T3b,Within-2-dB point rate,higher,1000,0.6410435323383086,0.6411641791044776,0.00012064676616907466,-0.0029553171641791887,0.0031692164179106105,0.5288,5000,2027,paired evaluation-set design bootstrap
+t3a_magnitude_mae_db,T3a,Magnitude MAE (dB),lower,1000,3.7853483510890733,3.7222785774292326,-0.06306977365984068,-0.15119935741894866,0.025204894161746354,0.078,5000,2027,paired evaluation-set design bootstrap
+t3b_magnitude_mae_db,T3b,Magnitude MAE (dB),lower,1000,3.536032701660634,3.518514324305165,-0.017518377355469017,-0.06450631949357978,0.030790039153353294,0.2406,5000,2027,paired evaluation-set design bootstrap
+t5_macro_f1,T5,Decision macro-F1,higher,100,0.5863970588235294,0.5552350042072365,-0.031162054616292956,-0.1072601303667269,0.040139185312787706,0.1994,5000,2027,paired evaluation-set design bootstrap
+t6a_macro_f1,T6a,Category macro-F1,higher,1000,0.9939970685999538,0.9929966872678685,-0.0010003813320853538,-0.00316323667091955,0.0,0.1855,5000,2027,paired evaluation-set design bootstrap
+t6b_macro_f1,T6b,Category macro-F1,higher,1000,0.987996214950021,0.9899954351921911,0.001999220242170141,0.0,0.005100779806308794,0.9317,5000,2027,paired evaluation-set design bootstrap
+t7_macro_f1,T7,Response macro-F1,higher,1000,0.7400679485850038,0.7419291335620807,0.0018611849770768796,0.0,0.006199510398044263,0.8167,5000,2027,paired evaluation-set design bootstrap
+t4_run_rate,T4,ADS run rate,higher,250,1.0,1.0,0.0,0.0,0.0,0.5,5000,2027,paired evaluation-set design bootstrap
+t4_strict_3db,T4,Strict all-S-parameter specification success,higher,250,0.016,0.028,0.012,0.0,0.027999999999999997,0.9769,5000,2027,paired evaluation-set design bootstrap

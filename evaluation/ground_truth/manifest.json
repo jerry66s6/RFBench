@@ -1,0 +1,37 @@
+{
+  "title": "RFBench held-out evaluation data",
+  "task_naming": {
+    "T1a": "specification-conditioned generation",
+    "T1b": "category-constrained generation",
+    "T2a": "primitive-to-grid translation",
+    "T2b": "image-to-grid translation",
+    "T3a": "primitive-input response prediction",
+    "T3b": "image-input response prediction",
+    "T4": "simulator validation",
+    "T5": "improvement diagnosis",
+    "T6a": "primitive-input structural understanding",
+    "T6b": "image-input structural understanding",
+    "T7": "response classification"
+  },
+  "counts": {
+    "task1_ground_truth.csv": 1000,
+    "task2a_ground_truth.csv": 1000,
+    "task2b_ground_truth.csv": 1000,
+    "task3_ground_truth.csv": 1000,
+    "task4_ground_truth.csv": 250,
+    "task5_ground_truth.csv": 100,
+    "task6_ground_truth.csv": 1000,
+    "task7_ground_truth.csv": 1000
+  },
+  "panel": {
+    "shared_design_ids": 1000,
+    "T4_designs": 250,
+    "T5_designs": 100
+  },
+  "notes": [
+    "T1, T2, T3, T6, and T7 use the same 1,000 held-out design IDs.",
+    "T1a and T1b share task1_ground_truth.csv because their 1,000 specifications and metadata are identical; their prompts and predictions remain separate.",
+    "T4 uses the fixed 250-design panel; T5 uses the fixed 100-design panel.",
+    "Source provenance columns containing local paths were removed."
+  ]
+}

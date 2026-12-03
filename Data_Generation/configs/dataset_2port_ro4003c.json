@@ -1,0 +1,47 @@
+{
+  "name": "pixel_ro4003c_2port_v0",
+  "template_type": "two_port_microstrip_pixel_region",
+  "ports": 2,
+  "substrate": {
+    "name": "Rogers RO4003C",
+    "er": 3.55,
+    "loss_tangent": 0.0027,
+    "height_mm": 0.508,
+    "copper_thickness_um": 35.0,
+    "ground": "full_bottom_ground"
+  },
+  "geometry": {
+    "grid_n": 16,
+    "board_width_mm": 30.0,
+    "board_height_mm": 24.0,
+    "pixel_region_width_mm": 20.0,
+    "pixel_region_height_mm": 20.0,
+    "feed_width_mm": 1.15
+  },
+  "frequency": {
+    "start_GHz": 1.0,
+    "stop_GHz": 10.0,
+    "points": 201
+  },
+  "constraints": {
+    "fill_ratio_min": 0.05,
+    "fill_ratio_max": 0.85,
+    "min_metal_run_px": 1,
+    "require_left_right_path": true,
+    "require_feed_aligned_path": true,
+    "require_feed_launch_contact": true,
+    "feed_launch_contact_all_rows": true,
+    "force_feed_launch_pixels": true,
+    "allow_isolated_metal": false,
+    "allow_corner_only_contacts": false
+  },
+  "generation": {
+    "distributions": [
+      "edge_connected_random",
+      "symmetric_lr",
+      "symmetric_tb",
+      "rot180",
+      "microstrip_primitives"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "all_ids": 10000,
+  "extra_600_ids": 600,
+  "official_test_ids": 1000,
+  "overlaps": {
+    "rl_1000__official_test": 0,
+    "surrogate_train__surrogate_val": 0,
+    "task5_400__extra_600": 0,
+    "task5_eval_100__task5_400": 0
+  },
+  "rl_1000_ids": 1000,
+  "seed": 66,
+  "surrogate_excludes_official_test": true,
+  "surrogate_pool_ids": 9000,
+  "surrogate_train_ids": 8100,
+  "surrogate_val_ids": 900,
+  "task5_400_ids": 400,
+  "task5_eval_100_ids": 100,
+  "task5_eval_should_improve": {
+    "false": 36,
+    "true": 64
+  },
+  "task5_ids": 500,
+  "task5_pool_non_test": 458,
+  "task5_train_should_improve": {
+    "false": 125,
+    "true": 275
+  }
+}

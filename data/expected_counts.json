@@ -1,0 +1,18 @@
+{
+  "ground_truth": {
+    "task1_ground_truth.csv": 1000,
+    "task2a_ground_truth.csv": 1000,
+    "task2b_ground_truth.csv": 1000,
+    "task3_ground_truth.csv": 1000,
+    "task4_ground_truth.csv": 250,
+    "task5_ground_truth.csv": 100,
+    "task6_ground_truth.csv": 1000,
+    "task7_ground_truth.csv": 1000
+  },
+  "heldout_index_rows": 1000,
+  "images": 1000,
+  "sft_test_examples": 25000,
+  "audits": {
+    "evaluation/reported_results/task5_100_sample_summary.csv": 7
+  }
+}

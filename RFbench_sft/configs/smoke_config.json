@@ -1,0 +1,33 @@
+{
+  "model_name_or_path": "Qwen/Qwen3-VL-8B-Instruct",
+  "train_file": "samples/examples.jsonl",
+  "test_file": "samples/examples.jsonl",
+  "output_dir": "outputs/smoke_only",
+  "training": {
+    "num_train_epochs": 1,
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 0.0002,
+    "max_seq_length": 32768,
+    "bf16": true,
+    "skip_bad_samples": true,
+    "skip_overlength_samples": true
+  },
+  "lora": {
+    "use_qlora": true,
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  }
+}

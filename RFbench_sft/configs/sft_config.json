@@ -1,0 +1,54 @@
+{
+  "model_name_or_path": "Qwen/Qwen3-VL-8B-Instruct",
+  "train_file": "data_converted/train.jsonl",
+  "test_file": "data_converted/test.jsonl.gz",
+  "output_dir": "outputs/qwen3vl8b_lora",
+  "training": {
+    "num_train_epochs": 1,
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "logging_steps": 10,
+    "save_steps": 500,
+    "eval_steps": 500,
+    "save_total_limit": 3,
+    "max_seq_length": 32768,
+    "bf16": true,
+    "fp16": false,
+    "gradient_checkpointing": true,
+    "skip_bad_samples": true,
+    "skip_overlength_samples": true
+  },
+  "lora": {
+    "use_qlora": true,
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "split": {
+    "unit": "design_id",
+    "seed": 42,
+    "train_per_category": 1800,
+    "test_per_category": 200
+  },
+  "prompt_alignment": {
+    "uses_inference_prompt_builders": true,
+    "task3_frequency_chunk_size": 25,
+    "task3_flow": "response_type call plus chunked s_real/s_imag calls"
+  },
+  "notes": "Paper-aligned Qwen3-VL-8B QLoRA recipe. Full training records are rebuilt with scripts/build_sft_dataset.py; adapter weights are not included."
+}

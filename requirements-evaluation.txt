@@ -1,0 +1,4 @@
+# The evaluator uses Python 3.10+ and the standard library only.
+# scripts/download_data.py additionally needs:
+huggingface_hub>=0.30
+pyarrow>=15
